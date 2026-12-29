@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosy Corner | Café Billing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Billing card (screen only) -->
+  <main class="card">
+
+    <header class="header">
+      <h1>Cosy Corner</h1>
+      <p>Fresh, warm and made with love</p>
+    </header>
+
+    <!-- Menu: items are added by script.js -->
+    <section aria-labelledby="menu-title">
+      <h2 id="menu-title">Menu</h2>
+      <ul id="menu-list" class="menu-list"></ul>
+    </section>
+
+    <!-- Cart and totals -->
+    <section aria-labelledby="cart-title">
+      <div class="cart-head">
+        <h2 id="cart-title">Your Order</h2>
+        <span id="item-count" class="badge">0 items</span>
+      </div>
+
+      <p id="empty-message" class="empty">Your cart is empty. Add something tasty.</p>
+      <ul id="cart-list" class="cart-list"></ul>
+
+      <div class="totals">
+        <div><span>Subtotal</span><span id="subtotal">₹0.00</span></div>
+        <div class="grand"><span>Grand Total</span><span id="grand-total">₹0.00</span></div>
+      </div>
+
+      <button type="button" id="print-button" class="print-button" disabled>Print Bill</button>
+    </section>
+  </main>
+
+  <!-- Thermal receipt (visible only when printing) -->
+  <div id="receipt" class="receipt">
+    <h1>Cosy Corner</h1>
+    <p class="center">Fresh, warm and made with love</p>
+    <hr>
+    <p>Bill No: <span id="bill-number"></span></p>
+    <p>Date: <span id="bill-date"></span></p>
+    <hr>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+      </thead>
+      <tbody id="receipt-items"></tbody>
+    </table>
+    <hr>
+    <p class="row"><span>Subtotal</span><span id="receipt-subtotal"></span></p>
+    <p class="row receipt-grand"><span>Grand Total</span><span id="receipt-total"></span></p>
+    <hr>
+    <p class="center">Thank You! Visit Again</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

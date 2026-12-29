@@ -1,0 +1,145 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f3effa;
+  color: #352f44;
+  line-height: 1.4;
+  padding: 24px 12px;
+}
+
+ul { list-style: none; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+h2 { font-size: 1.2rem; margin-bottom: 10px; }
+
+/* ---------- Billing card ---------- */
+.card {
+  max-width: 520px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 30px rgba(90, 70, 140, 0.15);
+}
+
+.header { text-align: center; margin-bottom: 24px; }
+.header h1 { font-size: 2.3rem; color: #5b4a8a; }
+.header p { color: #7d758f; font-style: italic; }
+
+/* ---------- Menu ---------- */
+.menu-list { margin-bottom: 28px; }
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee9f7;
+}
+
+.picture { width: 64px; height: 64px; flex-shrink: 0; border-radius: 14px; }
+.info { flex: 1; min-width: 0; }
+.name { font-weight: 600; }
+.country { font-size: 0.8rem; color: #8a829c; }
+.price { font-weight: 600; color: #5b4a8a; }
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+button:focus-visible { outline: 3px solid #b3a0e0; outline-offset: 2px; }
+
+.add-button { background: #ece6fa; color: #4c3c7a; padding: 7px 16px; font-weight: 600; }
+.add-button:hover { background: #dcd2f5; }
+
+.qty-button { width: 30px; height: 30px; background: #ece6fa; color: #4c3c7a; }
+.qty-button:hover { background: #dcd2f5; }
+
+.remove-button { background: none; color: #a8435a; font-size: 0.85rem; padding: 4px; }
+.remove-button:hover { text-decoration: underline; }
+
+.print-button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 18px;
+  background: #6c57a8;
+  color: #fff;
+  font-weight: 600;
+}
+.print-button:hover { background: #58468f; }
+.print-button:disabled { background: #c9c2da; cursor: not-allowed; }
+
+/* ---------- Cart ---------- */
+.cart-head { display: flex; justify-content: space-between; align-items: center; }
+.badge { background: #ece6fa; border-radius: 20px; padding: 3px 12px; font-size: 0.85rem; }
+.empty { color: #8a829c; padding: 12px 0; }
+
+.cart-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee9f7;
+}
+.cart-item .info { flex-basis: 130px; }
+.quantity { display: flex; align-items: center; gap: 8px; }
+.line-total { min-width: 72px; text-align: right; font-weight: 600; }
+
+.totals { margin-top: 14px; }
+.totals div { display: flex; justify-content: space-between; padding: 3px 0; }
+.totals .grand { font-size: 1.3rem; font-weight: 700; color: #4c3c7a; }
+
+/* The receipt is hidden on screen */
+.receipt { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 420px) {
+  body { padding: 10px 6px; }
+  .card { padding: 20px 14px; }
+  .header h1 { font-size: 1.9rem; }
+  .picture { width: 52px; height: 52px; }
+  .menu-item { gap: 10px; }
+  .add-button { padding: 7px 11px; }
+}
+
+/* ---------- 80mm thermal receipt ---------- */
+@page {
+  size: 80mm 200mm;
+  margin: 0;
+}
+
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+
+  /* Hide the whole screen interface */
+  .card { display: none; }
+
+  .receipt {
+    display: block;
+    width: 80mm;
+    padding: 5mm;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: #000;
+    background: #fff;
+  }
+
+  .receipt h1 { text-align: center; font-size: 20px; }
+  .center { text-align: center; }
+  .receipt hr { border: none; border-top: 1px dashed #000; margin: 3mm 0; }
+
+  .receipt table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .receipt th, .receipt td { padding: 1mm 0; text-align: right; vertical-align: top; }
+  .receipt th:first-child, .receipt td:first-child { text-align: left; width: 40%; }
+  .receipt th:nth-child(2), .receipt td:nth-child(2) { width: 12%; }
+  .receipt tr { break-inside: avoid; }
+
+  .row { display: flex; justify-content: space-between; }
+  .receipt-grand { font-size: 14px; font-weight: bold; margin-top: 1mm; }
+}
